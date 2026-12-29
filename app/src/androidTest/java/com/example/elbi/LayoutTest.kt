@@ -20,6 +20,40 @@ class LayoutTest {
         }
     }
 
+    @Test fun navigationUsesFragmentsAndRestoresSelection() {
+        ActivityScenario.launch(MainActivity::class.java).use { screen ->
+            screen.onActivity { activity ->
+                val menu = activity.findViewById<BottomNavigationView>(R.id.bottom_navigation)
+                val manager = activity.supportFragmentManager
+                val tabs = listOf(
+                    R.id.nav_home to HomeFragment::class.java,
+                    R.id.nav_add_device to AddFragment::class.java,
+                    R.id.nav_assistant to ElbiFragment::class.java,
+                    R.id.nav_scenarios to ScenariosFragment::class.java,
+                    R.id.nav_settings to SettingsFragment::class.java
+                )
+                for ((id, type) in tabs) {
+                    menu.selectedItemId = id
+                    val fragment = manager.findFragmentById(R.id.fragment_container)
+                    assertTrue(type.isInstance(fragment))
+                    assertNotNull(fragment?.view)
+                    menu.selectedItemId = id
+                    assertSame(fragment, manager.findFragmentById(R.id.fragment_container))
+                }
+            }
+            screen.recreate()
+            screen.onActivity { activity ->
+                val menu = activity.findViewById<BottomNavigationView>(R.id.bottom_navigation)
+                val manager = activity.supportFragmentManager
+                assertEquals(R.id.nav_settings, menu.selectedItemId)
+                assertTrue(manager.findFragmentById(R.id.fragment_container) is SettingsFragment)
+                activity.onBackPressedDispatcher.onBackPressed()
+                assertEquals(R.id.nav_home, menu.selectedItemId)
+                assertTrue(manager.findFragmentById(R.id.fragment_container) is HomeFragment)
+            }
+        }
+    }
+
     @Test fun screensAndCardsInflate() {
         ActivityScenario.launch(MainActivity::class.java).use { screen ->
             screen.onActivity { activity ->
