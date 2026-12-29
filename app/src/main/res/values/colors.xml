@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="bottom_nav_bg">#FFF8EC</color>
+    <color name="textcolorbase">#433536</color>
+    <color name="burgundy">#503F40</color>
+    <color name="icons_color">#E2CABB</color>
+    <color name="text_beige">#F0D6C0</color>
+    <color name="nav_active_ic_outline">#433536</color>
+    <color name="nav_inactive_ic_outline">#65574B</color>
+    <color name="bg">#F6EDDD</color>
+    <color name="online">#3CA55C</color>
+    <color name="textcolorbeige">#EADBCB</color>
+</resources>

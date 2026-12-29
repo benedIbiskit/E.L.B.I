@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_home"
+        android:title="Главная"
+        android:icon="@drawable/home_icon" />
+
+    <item
+        android:id="@+id/nav_add_device"
+        android:title="Добавить"
+        android:icon="@drawable/add_icon" />
+
+    <item
+        android:id="@+id/nav_assistant"
+        android:title="E.L.B.I"
+        android:icon="@drawable/mic_icon" />
+
+    <item
+        android:id="@+id/nav_scenarios"
+        android:title="Сценарии"
+        android:icon="@drawable/scenarios_icon" />
+
+    <item
+        android:id="@+id/nav_settings"
+        android:title="Настройки"
+        android:icon="@drawable/settings_icon" />
+
+</menu>
